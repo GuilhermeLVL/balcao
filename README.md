@@ -2,7 +2,7 @@
 
 **Answers customers from the store policy and shows the source. Without grounds, it calls a person.**
 
-English · [Português](README.pt-BR.md)
+English · [Português](README.pt-BR.md) · [Español](README.es.md)
 
 ![A chat answers about a broken mug and the panel shows the policy passage that supports the answer](docs/screen.webp)
 
@@ -21,15 +21,10 @@ A store assistant that makes up answers creates promises the company cannot keep
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  Q[Question] --> S{Sensitive topic?}
-  S -- yes --> P((Person))
-  S -- no --> B[BM25 over policies]
-  B --> C{Covers 30% of the question?}
-  C -- yes --> A[Answer with source]
-  C -- no --> P
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg">
+  <img alt="Sensitive topics go to a person. Other questions look for an order number, then search the policies. The answer only leaves when the passage covers enough of the question." src="docs/readme/architecture.svg">
+</picture>
 
 ## Design decisions
 
@@ -38,6 +33,15 @@ flowchart LR
 | Start with BM25 | It is cheap and explainable, and becomes the yardstick for any model | It misses synonyms |
 | Fail on the safe side | Six of the eight misses called a person | More work for the team |
 | Publish the bad number | The held-out score shows what to fix next | It looks worse than the tuning score |
+
+## Patterns used in the code
+
+| Pattern | Where |
+| :-- | :-- |
+| Rules before search, for what a robot must not handle | [`public/motor.js`](public/motor.js) (`PESSOA`) |
+| Refusal below a confidence threshold | `CORTE`, `atender` |
+| Answer is the passage itself, never rewritten | `buscar` |
+| Tuning and proof sets kept apart | `AJUSTE`, `PROVA`, `avaliar` |
 
 ## How it was tested
 

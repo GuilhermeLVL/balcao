@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 652" width="1200" height="652" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><title id="t">Arquitectura de Balcão</title><desc id="d">Un tema sensible va a una persona. Las demás preguntas buscan un número de pedido y luego las políticas. La respuesta solo sale cuando el fragmento cubre lo suficiente de la pregunta.</desc><rect width="1200" height="652" rx="28" fill="#fff0f6"/>
+<path d="M360 112L428 112" fill="none" stroke="#a31457" stroke-width="3" stroke-linecap="round"/>
+<path d="M438 112L424 104L424 120Z" fill="#a31457" stroke="#a31457" stroke-width="2" stroke-linejoin="round"/>
+<path d="M760 112L828 112" fill="none" stroke="#a31457" stroke-width="3" stroke-linecap="round"/>
+<path d="M838 112L824 104L824 120Z" fill="#a31457" stroke="#a31457" stroke-width="2" stroke-linejoin="round"/>
+<path d="M600 168L600 240" fill="none" stroke="#a31457" stroke-width="3" stroke-linecap="round"/>
+<path d="M600 250L608 236L592 236Z" fill="#a31457" stroke="#a31457" stroke-width="2" stroke-linejoin="round"/>
+<text x="614" y="216" font-size="17" fill="#7d4660" text-anchor="start">siempre</text>
+<path d="M1000 168L1000 240" fill="none" stroke="#a31457" stroke-width="3" stroke-linecap="round"/>
+<path d="M1000 250L1008 236L992 236Z" fill="#a31457" stroke="#a31457" stroke-width="2" stroke-linejoin="round"/>
+<text x="1014" y="216" font-size="17" fill="#7d4660" text-anchor="start">sin pedido</text>
+<path d="M1000 364L1000 436" fill="none" stroke="#a31457" stroke-width="3" stroke-linecap="round"/>
+<path d="M1000 446L1008 432L992 432Z" fill="#a31457" stroke="#a31457" stroke-width="2" stroke-linejoin="round"/>
+<path d="M840 524L772 524" fill="none" stroke="#a31457" stroke-width="3" stroke-linecap="round"/>
+<path d="M762 524L776 532L776 516Z" fill="#a31457" stroke="#a31457" stroke-width="2" stroke-linejoin="round"/>
+<text x="800" y="550.0" font-size="17" fill="#7d4660" text-anchor="middle">cubre</text>
+<path d="M840 478L814 478Q800 478 800 464L800 322Q800 308 786 308L772 308" fill="none" stroke="#a31457" stroke-width="3" stroke-linecap="round"/>
+<path d="M762 308L776 316L776 300Z" fill="#a31457" stroke="#a31457" stroke-width="2" stroke-linejoin="round"/>
+<text x="790" y="412" font-size="17" fill="#7d4660" text-anchor="end">no cubre</text>
+<rect x="40" y="56" width="320" height="112" rx="20" fill="#ffd3e5" stroke="#ffd3e5" stroke-width="2.5"/>
+<text x="62" y="107" font-size="22" font-weight="700" fill="#3a0620">Pregunta</text>
+<text x="62" y="133" font-size="18" fill="#3a0620">del chat de la tienda</text>
+<rect x="440" y="56" width="320" height="112" rx="20" fill="#ffffff" stroke="#a31457" stroke-width="2.5"/>
+<text x="462" y="95.5" font-size="22" font-weight="700" fill="#3a0620">Temas sensibles</text>
+<text x="462" y="121.5" font-size="18" fill="#7d4660">cobros, heridas, acciones</text>
+<text x="462" y="144.5" font-size="18" fill="#7d4660">legales</text>
+<rect x="840" y="56" width="320" height="112" rx="20" fill="#ffffff" stroke="#a31457" stroke-width="2.5"/>
+<text x="862" y="107" font-size="22" font-weight="700" fill="#3a0620">Número de pedido</text>
+<text x="862" y="133" font-size="18" fill="#7d4660">se consulta cuando existe</text>
+<rect x="840" y="252" width="320" height="112" rx="20" fill="#ffffff" stroke="#a31457" stroke-width="2.5"/>
+<text x="862" y="303" font-size="22" font-weight="700" fill="#3a0620">Búsqueda BM25</text>
+<text x="862" y="329" font-size="18" fill="#7d4660">en 14 políticas de la tienda</text>
+<rect x="440" y="252" width="320" height="112" rx="20" fill="#ffd23f" stroke="#ffd23f" stroke-width="2.5"/>
+<text x="462" y="303" font-size="22" font-weight="700" fill="#2f2300">Una persona</text>
+<text x="462" y="329" font-size="18" fill="#2f2300">recibe la pregunta y el motivo</text>
+<rect x="840" y="448" width="320" height="112" rx="20" fill="#ffffff" stroke="#a31457" stroke-width="2.5"/>
+<text x="862" y="499" font-size="22" font-weight="700" fill="#3a0620">Control de cobertura</text>
+<text x="862" y="525" font-size="18" fill="#7d4660">al menos 30% de la pregunta</text>
+<rect x="440" y="448" width="320" height="112" rx="20" fill="#ffd3e5" stroke="#ffd3e5" stroke-width="2.5"/>
+<text x="462" y="499" font-size="22" font-weight="700" fill="#3a0620">Respuesta</text>
+<text x="462" y="525" font-size="18" fill="#3a0620">el fragmento y su fuente</text>
+<rect x="44" y="602" width="24" height="18" rx="7" fill="#ffffff" stroke="#a31457" stroke-width="2"/><text x="77" y="617" font-size="17" fill="#7d4660">Código fijo</text>
+<rect x="200.91796875" y="602" width="24" height="18" rx="7" fill="#ffd23f" stroke="#ffd23f" stroke-width="2"/><text x="233.91796875" y="617" font-size="17" fill="#7d4660">Persona</text>
+<rect x="336.7365625" y="602" width="24" height="18" rx="7" fill="#ffd3e5" stroke="#ffd3e5" stroke-width="2"/><text x="369.7365625" y="617" font-size="17" fill="#7d4660">Dato</text></svg>

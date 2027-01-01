@@ -2,7 +2,7 @@
 
 **Responde o cliente com a política da loja e mostra a fonte. Quando não tem base, chama uma pessoa.**
 
-[English](README.md) · Português
+[English](README.md) · Português · [Español](README.es.md)
 
 ![Um chat responde sobre uma caneca quebrada, e o painel mostra o trecho da política que sustenta a resposta](docs/screen.webp)
 
@@ -21,15 +21,10 @@ Assistente de loja que inventa resposta cria promessa que a empresa não pode cu
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-  Q[Pergunta] --> S{Assunto delicado?}
-  S -- sim --> P((Pessoa))
-  S -- não --> B[BM25 nas políticas]
-  B --> C{Cobre 30% da pergunta?}
-  C -- sim --> A[Resposta com fonte]
-  C -- não --> P
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture.pt-BR-dark.svg">
+  <img alt="Assunto sensível vai para uma pessoa. As outras perguntas procuram um número de pedido e depois as políticas. A resposta só sai quando o trecho cobre o bastante da pergunta." src="docs/readme/architecture.pt-BR.svg">
+</picture>
 
 ## Decisões de projeto
 
@@ -38,6 +33,15 @@ flowchart LR
 | Começar pelo BM25 | É barato e explicável, e vira a régua para qualquer modelo | Não entende sinônimo |
 | Errar para o lado seguro | Seis dos oito erros chamaram uma pessoa | Mais trabalho para a equipe |
 | Publicar o número ruim | A prova separada mostra o que consertar | Parece pior que o número do ajuste |
+
+## Padrões usados no código
+
+| Padrão | Onde |
+| :-- | :-- |
+| Regras antes da busca, para o que o robô não deve tocar | [`public/motor.js`](public/motor.js) (`PESSOA`) |
+| Recusa abaixo de um corte de confiança | `CORTE`, `atender` |
+| A resposta é o próprio trecho, nunca reescrito | `buscar` |
+| Grupos de ajuste e de prova separados | `AJUSTE`, `PROVA`, `avaliar` |
 
 ## Como foi testado
 
