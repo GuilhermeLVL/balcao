@@ -25,7 +25,7 @@ export const PEDIDOS = {
   1031: { item: 'Moringa de barro', passos: ['Pago', 'Separado', 'Em trânsito', 'Entregue'], em: 3, nota: 'Entregue em 28 de dezembro.' },
 };
 const VAZIAS = new Set('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela para pra pro com sem e ou que se eu voce voces meu minha meus minhas seu sua me te isso isto esse essa este esta ele ela eles elas ja nao sim ser estar ter tem tenho posso pode podem como qual quais quando quanto quantos quantas onde quero queria gostaria preciso saber favor oi ola bom boa dia tarde noite tudo bem ate mais muito depois antes la ai so fica faz fazer vou vai foi e era ao aos mas'.split(' '));
-/** Jeito do cliente falar -> palavra da política. */
+/** Jeito do cliente falar -> palavra da política. @type {Record<string, string>} */
 const IGUAIS = { devolver: 'devolucao', devolvo: 'devolucao', desisti: 'desistencia', desistiu: 'desistencia', desistir: 'desistencia', arrependi: 'desistencia', dinheiro: 'reembolso', estorno: 'reembolso', reembolsado: 'reembolso', demora: 'prazo', demoram: 'prazo', chega: 'prazo', chegar: 'prazo', leva: 'prazo', parcelar: 'parcela', parcelas: 'parcela', parcelado: 'parcela', vezes: 'parcela', trincado: 'quebrado', trincada: 'quebrado', rachado: 'quebrado', rachada: 'quebrado', quebrada: 'quebrado', quebrou: 'quebrado', microondas: 'micro', lavar: 'lava', lavo: 'lava', buscar: 'retirada', retirar: 'retirada', trocar: 'troca', mudar: 'mudanca', alterar: 'mudanca', nf: 'nota', embrulho: 'embalagem', embrulhar: 'embalagem', gratis: 'gratuita', defeito: 'garantia' };
 const limpa = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const final = (p) => p.replace(/(coes|cao|oes|ais|eis|es|s)$/, '');
