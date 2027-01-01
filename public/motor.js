@@ -28,26 +28,7 @@ const VAZIAS = new Set('a o as os um uma uns umas de do da dos das em no na nos 
 /** Jeito do cliente falar -> palavra da política. */
 const IGUAIS = { devolver: 'devolucao', devolvo: 'devolucao', desisti: 'desistencia', desistiu: 'desistencia', desistir: 'desistencia', arrependi: 'desistencia', dinheiro: 'reembolso', estorno: 'reembolso', reembolsado: 'reembolso', demora: 'prazo', demoram: 'prazo', chega: 'prazo', chegar: 'prazo', leva: 'prazo', parcelar: 'parcela', parcelas: 'parcela', parcelado: 'parcela', vezes: 'parcela', trincado: 'quebrado', trincada: 'quebrado', rachado: 'quebrado', rachada: 'quebrado', quebrada: 'quebrado', quebrou: 'quebrado', microondas: 'micro', lavar: 'lava', lavo: 'lava', buscar: 'retirada', retirar: 'retirada', trocar: 'troca', mudar: 'mudanca', alterar: 'mudanca', nf: 'nota', embrulho: 'embalagem', embrulhar: 'embalagem', gratis: 'gratuita', defeito: 'garantia' };
 const limpa = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const raiz = (p) => { const q = IGUAIS[p] ?? p; return q.length > 4 ? q.replace(/(coes|cao|oes|ais|eis|es|s)$/, '').slice(0, 7) : q; };
-export const termos = (t) => (limpa(t).match(/[a-z]{2,}|\d+/g) ?? []).filter((p) => !VAZIAS.has(p)).map((p) => ({ p, r: raiz(p) }));
-
-const DOCS = POLITICAS.map((d) => { const r = termos(`${d.titulo} ${d.titulo} ${d.texto}`).map((t) => t.r); return { ...d, r, set: new Set(r) }; });
-const MEDIO = DOCS.reduce((s, d) => s + d.r.length, 0) / DOCS.length;
-const idf = (r) => { const n = DOCS.filter((d) => d.set.has(r)).length; return Math.log(1 + (DOCS.length - n + 0.5) / (n + 0.5)); };
-
-/** BM25 (k1 1,4 e b 0,6). Confiança: quanto do peso da pergunta o melhor trecho cobre, de 0 a 1. */
-export function buscar(pergunta) {
-  const q = [...new Map(termos(pergunta).map((t) => [t.r, t])).values()];
-  const total = q.reduce((s, t) => s + idf(t.r), 0);
-  return DOCS.map((d) => {
-    let nota = 0, coberto = 0; const achou = [];
-    for (const { r, p } of q) {
-      const f = d.r.filter((x) => x === r).length; if (!f) continue;
-      nota += idf(r) * (f * 2.4) / (f + 1.4 * (0.4 + 0.6 * d.r.length / MEDIO)); coberto += idf(r); achou.push(p);
-    }
-    return { id: d.id, titulo: d.titulo, texto: d.texto, nota, confianca: total ? coberto / total : 0, achou, raizes: achou.map((p) => raiz(p)) };
-  }).filter((d) => d.nota > 0).sort((a, b) => b.nota - a.nota).slice(0, 3);
-}
+const final = (p) => p.replace(/(coes|cao|oes|ais|eis|es|s)$/, '');
 /** Assuntos que nunca ficam com o robô, mesmo que a busca ache um trecho parecido. */
 const PESSOA = [
   [/\b(processo|processar|advogad\w*|procon|justica)\b/, 'O cliente falou em medida legal.'],
@@ -55,21 +36,50 @@ const PESSOA = [
   [/\b(atendente|humano|falar com (uma|alguma|alguem|um)\b.*|pessoa de verdade)\b/, 'O cliente pediu para falar com uma pessoa.'],
   [/\b(machuc\w+|cortei|queimei|ferid\w+)\b/, 'Alguém pode ter se ferido.'],
 ];
+const PT = { politicas: POLITICAS, vazias: VAZIAS, iguais: IGUAIS, final, pessoa: PESSOA, pedido: /pedido|encomenda|compra|entrega|cade|chega/ };
 /** Escolhido com o grupo AJUSTE. O grupo PROVA foi escrito depois e não serviu para ajustar nada. */
 export const CORTE = 0.3;
-export function atender(pergunta, corte = CORTE) {
-  const t = limpa(pergunta);
-  const regra = PESSOA.find(([re]) => re.test(t));
-  if (regra) return { rota: 'pessoa', motivo: regra[1], achados: [] };
-  const num = t.match(/\b(\d{4,})\b/);
-  if (num && /pedido|encomenda|compra|entrega|cade|chega/.test(t)) {
-    const pedido = PEDIDOS[num[1]];
-    return pedido ? { rota: 'pedido', numero: num[1], pedido, achados: [] } : { rota: 'pessoa', motivo: `O pedido ${num[1]} não existe no sistema.`, achados: [] };
+
+/** Um motor por língua. A conta é a mesma; mudam as políticas, as palavras vazias, os sinônimos e as regras de passagem (linguas.js). */
+export function criar({ politicas, vazias, iguais, final, pessoa, pedido: rePedido, cortar } = PT) {
+  const raiz = (p) => { const q = iguais[p] ?? p; return q.length > 4 ? final(q).slice(0, 7) : q; };
+  /** Chinês não separa palavras com espaço: a língua traz o próprio corte. */
+  const termos = cortar ? (t) => cortar(t).filter((x) => x.r) : (t) => (limpa(t).match(/[a-z]{2,}|\d+/g) ?? []).filter((p) => !vazias.has(p)).map((p) => ({ p, r: raiz(p) }));
+  /** O texto em pedaços, com as raízes de cada um, para marcar na tela o que ligou a pergunta à política. */
+  const pedacos = cortar ? (t) => cortar(t).map((x) => [x.p, x.r ? [x.r] : []]) : (t) => t.split(/([\p{L}\d-]+)/u).map((p) => [p, termos(p).map((x) => x.r)]);
+  const DOCS = politicas.map((d) => { const r = termos(`${d.titulo} ${d.titulo} ${d.texto}`).map((t) => t.r); return { ...d, r, set: new Set(r) }; });
+  const MEDIO = DOCS.reduce((s, d) => s + d.r.length, 0) / DOCS.length;
+  const idf = (r) => { const n = DOCS.filter((d) => d.set.has(r)).length; return Math.log(1 + (DOCS.length - n + 0.5) / (n + 0.5)); };
+
+  /** BM25 (k1 1,4 e b 0,6). Confiança: quanto do peso da pergunta o melhor trecho cobre, de 0 a 1. */
+  function buscar(pergunta) {
+    const q = [...new Map(termos(pergunta).map((t) => [t.r, t])).values()];
+    const total = q.reduce((s, t) => s + idf(t.r), 0);
+    return DOCS.map((d) => {
+      let nota = 0, coberto = 0; const achou = [], raizes = [];
+      for (const { r, p } of q) {
+        const f = d.r.filter((x) => x === r).length; if (!f) continue;
+        nota += idf(r) * (f * 2.4) / (f + 1.4 * (0.4 + 0.6 * d.r.length / MEDIO)); coberto += idf(r); achou.push(p); raizes.push(r);
+      }
+      return { id: d.id, titulo: d.titulo, texto: d.texto, nota, confianca: total ? coberto / total : 0, achou, raizes };
+    }).filter((d) => d.nota > 0).sort((a, b) => b.nota - a.nota).slice(0, 3);
   }
-  const achados = buscar(pergunta);
-  if (!achados.length || achados[0].confianca < corte) return { rota: 'pessoa', motivo: 'Nenhuma política responde com segurança.', achados };
-  return { rota: 'politica', politica: achados[0], achados };
+  function atender(pergunta, corte = CORTE) {
+    const t = limpa(pergunta);
+    const regra = pessoa.find(([re]) => re.test(t));
+    if (regra) return { rota: 'pessoa', motivo: regra[1], achados: [] };
+    const num = t.match(/\b(\d{4,})\b/);
+    if (num && rePedido.test(t)) {
+      const pedido = PEDIDOS[num[1]];
+      return pedido ? { rota: 'pedido', numero: num[1], pedido, achados: [] } : { rota: 'pessoa', motivo: `O pedido ${num[1]} não existe no sistema.`, achados: [] };
+    }
+    const achados = buscar(pergunta);
+    if (!achados.length || achados[0].confianca < corte) return { rota: 'pessoa', motivo: 'Nenhuma política responde com segurança.', achados };
+    return { rota: 'politica', politica: achados[0], achados };
+  }
+  return { termos, pedacos, buscar, atender };
 }
+export const { termos, buscar, atender } = criar();
 /** O que deveria acontecer com cada pergunta. */
 export const AJUSTE = [
   ['Posso trocar se não servir?', 'troca'], ['Me arrependi da compra, e agora?', 'arrependimento'], ['Quando o estorno cai no cartão?', 'estorno'],

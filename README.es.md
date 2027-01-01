@@ -66,11 +66,12 @@ npm test
 
 - Los conjuntos son pequeños y los escribió el mismo autor de la búsqueda.
 - Las palabras tienen que coincidir. "Llegó en pedazos" no encuentra "producto roto".
-- La tienda, las políticas y los pedidos son inventados. La interfaz está en portugués.
+- La tienda, las políticas y los pedidos son inventados. La pantalla, las políticas y la búsqueda funcionan en portugués, inglés, español y chino. Los resultados de arriba se midieron en portugués.
 
 ## Archivos
 
 - `public/motor.js`: políticas, búsqueda, reglas y los dos conjuntos de preguntas.
+- `public/linguas.js`, `public/idioma/`: reglas de palabras y textos de cada idioma.
 - `public/app.js`: pantallas de chat y de prueba.
 
 ## Licencia

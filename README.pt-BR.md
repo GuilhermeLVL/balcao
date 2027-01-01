@@ -67,10 +67,12 @@ npm test
 - Os conjuntos são pequenos e escritos por quem fez a busca.
 - As palavras precisam coincidir. "Veio em pedaços" não encontra "produto quebrado".
 - Loja, políticas e pedidos são fictícios.
+- A tela, as políticas e a busca funcionam em português, inglês, espanhol e chinês. Os números acima foram medidos em português.
 
 ## Arquivos
 
 - `public/motor.js`: políticas, busca, regras e os dois conjuntos de perguntas.
+- `public/linguas.js`, `public/idioma/`: regras de palavras e textos de cada língua.
 - `public/app.js`: telas de conversa e de prova.
 
 ## Licença

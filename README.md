@@ -66,11 +66,12 @@ npm test
 
 - The sets are small and written by the same author as the search.
 - Words must match. "It came in pieces" does not find "broken product".
-- The store, policies and orders are made up. The interface is in Portuguese.
+- The store, policies and orders are made up. The screen, the policies and the search work in Portuguese, English, Spanish and Chinese. The scores above were measured in Portuguese.
 
 ## Files
 
 - `public/motor.js`: policies, search, rules and both question sets.
+- `public/linguas.js`, `public/idioma/`: word rules and texts for each language.
 - `public/app.js`: chat and proof screens.
 
 ## License
