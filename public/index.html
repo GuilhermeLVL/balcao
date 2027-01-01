@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balcão: atendimento que sabe quando chamar uma pessoa</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <strong>Balcão</strong>
+  <nav aria-label="Telas"><button data-tela="conversa" aria-pressed="true">Atendimento</button><button data-tela="prova" aria-pressed="false">Prova</button></nav>
+  <p>Loja, políticas e pedidos fictícios. A busca roda de verdade, sem modelo de linguagem.</p>
+</header>
+<main id="conversa">
+  <section class="papo" aria-label="Conversa com o cliente">
+    <div id="falas" aria-live="polite"></div>
+    <div id="ideias"></div>
+    <form id="form"><label class="so" for="campo">Pergunta do cliente</label><input id="campo" autocomplete="off" maxlength="140" placeholder="Pergunte como um cliente da loja"><button>Enviar</button></form>
+  </section>
+  <section class="base" id="base" aria-live="polite"></section>
+</main>
+<main id="prova" hidden></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
