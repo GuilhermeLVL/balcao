@@ -72,3 +72,7 @@ npm test
 
 - `public/motor.js`: policies, search, rules and both question sets.
 - `public/app.js`: chat and proof screens.
+
+## License
+
+[MIT](LICENSE). Built by [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).
